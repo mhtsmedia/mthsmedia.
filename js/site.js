@@ -4,13 +4,12 @@
   document.documentElement.setAttribute('data-theme', t);
 })();
 
-const ICON_SUN = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
-const ICON_MOON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg>`;
+/* Alle ikoner ligger i media/icons.svg (Phosphor Regular) */
+const ikon = name => '<svg class="icon" aria-hidden="true"><use href="media/icons.svg#' + name + '"/></svg>';
 
 function paintThemeIcon() {
   const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const icon = document.getElementById('themeIcon');
-  if (icon) icon.innerHTML = dark ? ICON_SUN : ICON_MOON;
+  document.querySelectorAll('.theme-icon').forEach(el => { el.innerHTML = ikon(dark ? 'sun' : 'moon'); });
 }
 paintThemeIcon();
 
@@ -48,7 +47,8 @@ function dismissCookieBanner() {
   if (!banner) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { banner.hidden = true; return; }
   banner.classList.add('cookie-banner--leaving');
-  banner.addEventListener('transitionend', () => { banner.hidden = true; }, { once: true });
+  // Tidsur i stedet for transitionend, så varselet alltid forsvinner
+  setTimeout(() => { banner.hidden = true; }, 300);
 }
 
 function acceptCookies() {
@@ -92,13 +92,17 @@ window.addEventListener('scroll', () => {
 (function () {
   const imgs = document.querySelectorAll('.parallax-img');
   if (!imgs.length || reduceMotion) return;
+  // Under 980px the image fills a clipped frame, so it stays put there
+  const wide = window.matchMedia('(min-width: 981px)');
+  wide.addEventListener('change', () => { if (!wide.matches) imgs.forEach(img => { img.style.transform = ''; }); });
   window.addEventListener('scroll', () => {
+    if (!wide.matches) return;
     imgs.forEach(img => {
       const rect = img.closest('[class]').getBoundingClientRect();
       const center = rect.top + rect.height / 2;
       const vCenter = window.innerHeight / 2;
       const offset = (center - vCenter) * 0.08;
-      img.style.transform = `translateY(${offset}px) scale(1.08)`;
+      img.style.transform = `translateY(${offset}px)`;
     });
   }, { passive: true });
 })();
@@ -348,7 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form) return;
   const status = document.getElementById('formStatus');
   const btn = form.querySelector('.form-btn');
-  const btnLabel = btn.textContent;
+  const btnLabel = btn.innerHTML;
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -366,7 +370,7 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { Accept: 'application/json' }
       });
       if (!res.ok) throw new Error('request failed');
-      status.textContent = 'Takk! Meldingen er sendt – vi svarer innen 48 timer.';
+      status.textContent = 'Takk! Vi har fått meldingen og svarer innen 48 timer.';
       void status.offsetWidth; // force reflow so the fade-in transition has a starting frame
       status.classList.add('is-success');
       form.reset();
@@ -376,7 +380,7 @@ document.addEventListener('DOMContentLoaded', () => {
       status.classList.add('is-error');
     } finally {
       btn.disabled = false;
-      btn.textContent = btnLabel;
+      btn.innerHTML = btnLabel;
     }
   });
 })();

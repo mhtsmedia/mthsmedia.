@@ -9,13 +9,13 @@ const PAKKER = {
     title: 'Foto og drone',
     items: [
       {
-        id: 'foto-liten', name: 'Liten', desc: 'Bilder som passer til Instagram og sosiale medier.',
+        id: 'foto-liten', name: 'Liten', desc: 'Bilder til Instagram og andre sosiale medier.',
         price: 2990, unit: 'inkl. mva.',
         includes: ['10–15 redigerte bilder', 'Inntil 1 time fotografering', 'Tilpasset Instagram (4:5 og 9:16)', 'Levering innen 3–7 virkedager'],
         extras: ['drone', 'kveld', 'ekstrabilde']
       },
       {
-        id: 'foto-medium', name: 'Medium', desc: 'Bilder som passer til nettsiden din.',
+        id: 'foto-medium', name: 'Medium', desc: 'Bilder til nettsiden din.',
         price: 3990, unit: 'inkl. mva.',
         includes: ['20–25 redigerte bilder', 'Inntil 2 timer fotografering', 'Liggende og stående format til nettside', 'Levering innen 3–7 virkedager'],
         extras: ['drone', 'kveld', 'ekstrabilde']
@@ -84,6 +84,7 @@ const TILLEGG = {
   teksting:    { name: 'Undertekster', price: 500 }
 };
 
+const pakkeIkon = (name, size) => '<svg class="icon' + (size ? ' icon--' + size : '') + '" aria-hidden="true"><use href="media/icons.svg#' + name + '"/></svg>';
 const pakkeFmt = n => n.toLocaleString('nb-NO').replace(/\s/g, ' ') + ',-';
 
 function finnPakke(id) {
@@ -105,9 +106,9 @@ function tilleggHTML(pakke, state, idPrefix) {
       if (t.qty) {
         return '<li class="pkg__extra pkg__extra--qty">' +
           '<span class="pkg__stepper">' +
-            '<button type="button" class="pkg__step" data-step="-1" data-extra="' + key + '" aria-label="Færre: ' + t.name + '">−</button>' +
+            '<button type="button" class="pkg__step" data-step="-1" data-extra="' + key + '" aria-label="Færre: ' + t.name + '">' + pakkeIkon('minus') + '</button>' +
             '<span class="pkg__count" aria-live="polite">' + n + '</span>' +
-            '<button type="button" class="pkg__step" data-step="1" data-extra="' + key + '" aria-label="Flere: ' + t.name + '">+</button>' +
+            '<button type="button" class="pkg__step" data-step="1" data-extra="' + key + '" aria-label="Flere: ' + t.name + '">' + pakkeIkon('plus') + '</button>' +
           '</span><span>' + label + '</span></li>';
       }
       const id = idPrefix + '-' + key;
@@ -154,7 +155,7 @@ function pakkeLenke(pakke, state) {
       '<article class="pkg" data-id="' + p.id + '">' +
         '<div class="pkg__head"><h3 class="pkg__name">' + p.name + '</h3><p class="pkg__desc">' + p.desc + '</p></div>' +
         '<div class="pkg__price"><span class="pkg__approx">ca.</span><span class="pkg__amount">' + pakkeFmt(p.price) + '</span><span class="pkg__unit">' + p.unit + '</span></div>' +
-        '<ul class="pkg__list">' + p.includes.map(i => '<li>' + i + '</li>').join('') + '</ul>' +
+        '<ul class="pkg__list">' + p.includes.map(i => '<li>' + pakkeIkon('check', 20) + '<span>' + i + '</span></li>').join('') + '</ul>' +
         '<div class="pkg__extras-wrap">' + tilleggHTML(p, {}, p.id) + '</div>' +
         '<div class="pkg__foot">' +
           (p.extras.length ? '<div class="pkg__total">Estimert totalt <strong>' + pakkeFmt(p.price) + '</strong></div>' : '') +

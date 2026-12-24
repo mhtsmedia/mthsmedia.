@@ -63,12 +63,12 @@
   </nav>
   <div class="header-right">
     <div class="theme-toggle-wrap">
-      <span class="theme-icon" id="themeIcon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg></span>
+      <span class="theme-icon" id="themeIcon"><svg class="icon" aria-hidden="true"><use href="media/icons.svg#moon"/></svg></span>
       <button class="theme-toggle" id="themeToggle" aria-label="Bytt tema"></button>
     </div>
     <a href="contact.html" class="header-cta">Kontakt oss</a>
     <button class="hamburger" aria-label="Meny" aria-expanded="false" aria-controls="mobileNav" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
+      <svg class="icon icon--24 hamburger__open" aria-hidden="true"><use href="media/icons.svg#list"/></svg><svg class="icon icon--24 hamburger__close" aria-hidden="true"><use href="media/icons.svg#x"/></svg>
     </button>
   </div>
 </header>
@@ -77,14 +77,14 @@
   <a href="services.html" onclick="toggleMenu()">Tjenester</a>
   <a href="projects.html" onclick="toggleMenu()">Prosjekter</a>
   <a href="contact.html" onclick="toggleMenu()">Kontakt</a>
-  <div class="theme-toggle-wrap" style="margin-top:20px;">
-    <span id="themeIconMobile"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z"/></svg></span>
-    <button class="theme-toggle" onclick="document.getElementById('themeToggle').click(); document.getElementById('themeIconMobile').innerHTML = document.getElementById('themeIcon').innerHTML;" aria-label="Bytt tema"></button>
+  <div class="theme-toggle-wrap">
+    <span class="theme-icon" id="themeIconMobile"><svg class="icon" aria-hidden="true"><use href="media/icons.svg#moon"/></svg></span>
+    <button class="theme-toggle" onclick="document.getElementById('themeToggle').click()" aria-label="Bytt tema"></button>
   </div>
 </div>
 
 <div class="contact-hero" id="main">
-  <h1 class="contact-hero__title reveal-lines"><span class="rl-line"><span>Tjenester som løfter</span></span><span class="rl-line"><span>merkevaren din.</span></span></h1>
+  <h1 class="contact-hero__title reveal-lines"><span class="rl-line"><span>Tjenester og priser</span></span></h1>
   <p class="contact-hero__sub reveal reveal-delay-1">Dronefoto, reklamefilm og innhold til sosiale medier for bedrifter i Asker, Bærum og Oslo.</p>
 </div>
 
@@ -93,11 +93,10 @@
     <div class="srv-tile__img"><img src="media/eks11.JPG" alt="Opptak av reklamefilm"></div>
     <div class="srv-tile__body">
       <h2 class="srv-tile__title">Reklamefilm og video</h2>
-      <p class="srv-tile__text">Reklamefilm, bedriftsvideo og merkevarefilm til annonser, nettside og sosiale medier. Vi planlegger, filmer, klipper og leverer ferdig film i liggende og stående format.</p>
+      <p class="srv-tile__text">Reklamefilm, bedriftsvideo og merkevarefilm til annonser, nettside og sosiale medier. Vi planlegger, filmer og klipper. Du får filmen i liggende eller stående format.</p>
       <div class="srv-tile__tags">
         <span class="tag">Reklamefilm</span>
         <span class="tag">Bedriftsvideo</span>
-        <span class="tag">Merkevarefilm</span>
         <span class="tag">Dronefilm</span>
       </div>
       <div class="srv-tile__actions">
@@ -111,7 +110,7 @@
     <div class="srv-tile__img"><img src="media/eks12.JPG" alt="Dronefoto tatt med drone"></div>
     <div class="srv-tile__body">
       <h2 class="srv-tile__title">Foto og dronefoto</h2>
-      <p class="srv-tile__text">Bedriftsfoto, produktfoto og dronebilder til nettside, annonser og sosiale medier. Passer for eiendom, hotell, restauranter, butikker og arrangementer.</p>
+      <p class="srv-tile__text">Bedriftsfoto, produktfoto og dronebilder til nettside, annonser og sosiale medier. Vi fotograferer eiendom, hotell, restauranter, butikker og arrangementer.</p>
       <div class="srv-tile__tags">
         <span class="tag">Bedriftsfoto</span>
         <span class="tag">Produktfoto</span>
@@ -129,7 +128,7 @@
     <div class="srv-tile__img"><img src="media/eks13 (1).jpg" alt="Innhold til sosiale medier"></div>
     <div class="srv-tile__body">
       <h2 class="srv-tile__title">Innhold til sosiale medier</h2>
-      <p class="srv-tile__text">Bilder og korte videoer til Instagram, TikTok og Snapchat, levert hver måned. Du får en plan for hva som skal postes og ferdig redigert innhold.</p>
+      <p class="srv-tile__text">Bilder og korte videoer til Instagram, TikTok og Snapchat, levert hver måned. Du får også en plan for hva som skal postes når.</p>
       <div class="srv-tile__tags">
         <span class="tag">Instagram</span>
         <span class="tag">TikTok</span>
@@ -147,8 +146,8 @@
 <section class="pricing" id="priser">
   <div class="pricing__inner">
     <h2 class="pricing__title reveal-lines"><span class="rl-line"><span>Pakker og priser</span></span></h2>
-    <p class="pricing__lead reveal">Velg en tjeneste for å se pakkene. Legg til det du trenger og send oss en forespørsel. Finner du ikke det du ser etter, lager vi et tilbud som passer deg.</p>
-    <p class="pricing__estimate reveal"><strong>Prisene er estimater.</strong> De gir deg et bilde av hva et oppdrag vanligvis koster. Endelig pris avtaler vi etter en prat om hva du trenger.</p>
+    <p class="pricing__lead reveal">Velg en tjeneste for å se pakkene, og kryss av for det du vil legge til. Passer ingen av dem, gir vi deg et eget tilbud.</p>
+    <p class="pricing__estimate reveal"><strong>Prisene er estimater.</strong> De viser omtrent hva en jobb koster. Den endelige prisen avtaler vi når vi vet hva du trenger.</p>
 
     <div class="pricing__tabs" role="tablist" aria-label="Velg tjeneste">
       <button type="button" class="pricing__tab" role="tab" id="tab-film" aria-controls="priser-film" aria-selected="true">Reklamefilm og video</button>
@@ -192,10 +191,10 @@
       <div class="footer__label">Følg oss på</div>
       <div class="footer__icons">
         <a href="https://www.tiktok.com/@mths.media" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" width="22"><path fill="currentColor" d="M21 8.6a7.7 7.7 0 0 1-4.4-1.4v6.5a5.7 5.7 0 1 1-4.9-5.7v3a2.7 2.7 0 1 0 1.9 2.6V2h3a4.7 4.7 0 0 0 4.4 4.4z"/></svg>
+          <svg class="icon icon--20" aria-hidden="true"><use href="media/icons.svg#tiktok-logo"/></svg>
         </a>
         <a href="https://www.instagram.com/mths_media/" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" width="22"><path fill="currentColor" d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm6.2-.3a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1zM12 9.2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2z"/></svg>
+          <svg class="icon icon--20" aria-hidden="true"><use href="media/icons.svg#instagram-logo"/></svg>
         </a>
       </div>
     </div>
@@ -203,7 +202,7 @@
 </footer>
 
 <div class="cookie-banner" id="cookieBanner" hidden>
-  <p class="cookie-banner__text">Vi bruker kun nødvendige informasjonskapsler for å få nettsiden til å fungere som den skal. Les mer i <a href="personvern.html">personvernerklæringen</a> vår.</p>
+  <p class="cookie-banner__text">Vi bruker bare informasjonskapsler nettsiden trenger for å fungere. Les mer i <a href="personvern.html">personvernerklæringen</a> vår.</p>
   <div class="cookie-banner__actions">
     <button class="cookie-banner__btn cookie-banner__btn--ghost" onclick="declineCookies()">Avslå</button>
     <button class="cookie-banner__btn" onclick="acceptCookies()">Godta</button>
